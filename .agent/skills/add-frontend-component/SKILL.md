@@ -50,9 +50,10 @@ export const MyNewComponent: React.FC<MyNewComponentProps> = (props) => {
 Create `frontend/src/components/ui/MyNewComponent.test.tsx`.
 Write tests that cover:
 
-- Rendering the component.
-- Conditional rendering based on props.
-- User interactions (clicks, input, etc.) if applicable.
+- Rendering the component in different states (empty, loading, error).
+- Conditional rendering based on props and edge cases (e.g., missing or empty arrays).
+- User interactions (typing into forms, clicking submit, selecting dropdowns). **Crucially: Simulate realistic user input, not perfect programmatic data.**
+- **Integration Boundaries:** If the component has an `onSave` or `onSubmit` callback that sends data to an API, you MUST assert the exact shape and data types of the payload passed to the callback. This prevents contract mismatches (e.g., sending strings instead of numbers, or `"acc-1"` instead of `1`).
 - Accessibility standards (using roles, alt text, etc.).
 
 Example:
@@ -96,6 +97,8 @@ If you missed some edge cases or the styling is not perfect, update the tests an
 ## Rules
 
 - NEVER create the full implementation before the test. This undermines TDD.
+- **Test Realism**: Do not write overly shallow tests that just check if a button exists. Simulate clicking the button and verifying the exact callback arguments. If you parse a number from a string, verify `NaN` isn't inadvertently sent to the backend.
 - ALWAYS use `npx vitest run` and specify the exact test file path to execute the tests quickly.
 - Component code should prefer TypeScript and use functional components.
 - Make sure to export the component and any necessary TypeScript interfaces.
+- Use web-design-guidelines skill to review the UI code for Web Interface Guidelines compliance.

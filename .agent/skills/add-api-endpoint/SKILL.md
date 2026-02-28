@@ -15,10 +15,10 @@ You MUST follow these strict TDD steps (Red, Green, Refactor) to ensure the code
 
 Before writing any implementation code, create or update a test file in the `backend/controllers` folder (e.g., `domain_test.go`).
 
-- Define the test cases covering success scenarios and edge cases (e.g., unauthorized, bad input, not found).
-- Use the `testing` package along with `net/http/httptest` to stimulate requests.
-- Assert on HTTP status codes and response JSON payloads.
-- **Run the test and watch it fail**. This confirms your test is actually testing the absence of the feature.
+- Define test cases covering success scenarios and edge cases (e.g., unauthorized access, invalid payloads, missing required fields, boundary values).
+- **Test Realism:** Validate incoming JSON decoding by using `bytes.NewBufferString("{\"accountId\": \"invalid_string\"}")` to simulate authentic frontend mismatch failures. **_Do not_** just construct perfect Go structs via `body, _ := json.Marshal(controllers.MyStruct{...})`, as this bypasses testing the parser's type validation and structure.
+- Assert on HTTP status codes and exact response JSON payloads.
+- **Run the test and watch it fail**. This confirms your test is actually asserting behavior, not false positives.
 
 ### Step 2: Define Models and Input Structs (Green Preparation)
 
