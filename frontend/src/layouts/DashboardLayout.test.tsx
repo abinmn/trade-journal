@@ -1,5 +1,5 @@
 import { render, screen, fireEvent } from "@testing-library/react"
-import { describe, expect, it, vi } from "vitest"
+import { describe, expect, it } from "vitest"
 import { MemoryRouter } from "react-router-dom"
 import { DashboardLayout } from "./DashboardLayout"
 
@@ -25,7 +25,9 @@ describe("DashboardLayout component", () => {
   it("handles log out button click", () => {
     // Mock window.location
     const originalLocation = window.location;
-    delete (window as any).location;
+    // @ts-ignore
+    delete window.location;
+    // @ts-ignore
     window.location = { ...originalLocation, href: '' };
 
     // Mock localStorage
@@ -68,6 +70,7 @@ describe("DashboardLayout component", () => {
     expect(window.location.href).toBe('/auth');
 
     // Restore window.location
+    // @ts-ignore
     window.location = originalLocation;
   })
 })

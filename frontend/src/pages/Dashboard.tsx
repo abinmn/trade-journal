@@ -41,7 +41,9 @@ export default function Dashboard() {
         const token = localStorage.getItem('token');
         const { data } = await axios.get('http://localhost:8080/api/users/me', { headers: { Authorization: `Bearer ${token}` } });
         setUserName(data.user.fullName.split(' ')[0]);
-      } catch (e) {}
+      } catch {
+        // ignore
+      }
     };
     fetchMe();
   }, []);
@@ -68,7 +70,7 @@ export default function Dashboard() {
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">All Accounts</SelectItem>
-              {accounts?.map((acc: any) => (
+              {accounts?.map((acc: {id: number, name: string}) => (
                 <SelectItem key={acc.id} value={acc.id.toString()}>{acc.name}</SelectItem>
               ))}
             </SelectContent>
@@ -176,7 +178,7 @@ export default function Dashboard() {
                         dataKey="value"
                         stroke="none"
                       >
-                        {winRateData.map((entry, index) => (
+                        {winRateData.map((_entry, index) => (
                           <Cell key={`cell-${index}`} fill={winColors[index % winColors.length]} />
                         ))}
                       </Pie>
