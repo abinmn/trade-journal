@@ -21,6 +21,11 @@ type CreateTradeInput struct {
 	Quantity   float64    `json:"quantity" binding:"required"`
 	PnL        *float64   `json:"pnl"`
 	Status     string     `json:"status"`
+	StopLoss   *float64   `json:"stopLoss"`
+	TakeProfit *float64   `json:"takeProfit"`
+	ExitReason string     `json:"exitReason"`
+	Strategy   string     `json:"strategy"`
+	Notes      string     `json:"notes"`
 }
 
 func GetTrades(c *gin.Context) {
@@ -87,6 +92,11 @@ func CreateTrade(c *gin.Context) {
 		Quantity:   input.Quantity,
 		PnL:        input.PnL,
 		Status:     status,
+		StopLoss:   input.StopLoss,
+		TakeProfit: input.TakeProfit,
+		ExitReason: input.ExitReason,
+		Strategy:   input.Strategy,
+		Notes:      input.Notes,
 	}
 
 	db.DB.Create(&trade)

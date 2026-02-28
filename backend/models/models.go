@@ -37,6 +37,11 @@ type Trade struct {
 	Quantity   float64    `gorm:"not null" json:"quantity"`
 	PnL        *float64   `json:"pnl"`
 	Status     string     `gorm:"default:'OPEN'" json:"status"` // OPEN or CLOSED
+	StopLoss   *float64   `json:"stopLoss"`
+	TakeProfit *float64   `json:"takeProfit"`
+	ExitReason string     `json:"exitReason"`
+	Strategy   string     `json:"strategy"`
+	Notes      string     `json:"notes"`
 	CreatedAt  time.Time  `json:"createdAt"`
 	UpdatedAt  time.Time  `json:"updatedAt"`
 }

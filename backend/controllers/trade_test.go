@@ -63,6 +63,11 @@ func TestCreateTrade(t *testing.T) {
 		EntryDate:  time.Now(),
 		EntryPrice: 400.0,
 		Quantity:   5,
+		StopLoss:   floatPtr(380.0),
+		TakeProfit: floatPtr(450.0),
+		ExitReason: "Not Set",
+		Strategy:   "Breakout",
+		Notes:      "Test notes for trade",
 	}
 	body, _ := json.Marshal(payload)
 
@@ -80,4 +85,13 @@ func TestCreateTrade(t *testing.T) {
 	assert.NotZero(t, createdTrade.ID)
 	assert.Equal(t, "NVDA", createdTrade.Symbol)
 	assert.Equal(t, "OPEN", createdTrade.Status)
+	assert.Equal(t, 380.0, *createdTrade.StopLoss)
+	assert.Equal(t, 450.0, *createdTrade.TakeProfit)
+	assert.Equal(t, "Not Set", createdTrade.ExitReason)
+	assert.Equal(t, "Breakout", createdTrade.Strategy)
+	assert.Equal(t, "Test notes for trade", createdTrade.Notes)
+}
+
+func floatPtr(v float64) *float64 {
+	return &v
 }
